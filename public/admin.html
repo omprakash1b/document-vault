@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin user management portal for Document Vault.">
+    <title>Admin Panel — Document Vault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="logo-group">
+                <a href="/dashboard.html" class="logo">Document Vault</a>
+                <span class="admin-badge-header">Admin Portal</span>
+            </div>
+
+            <nav class="nav-actions">
+                <a href="/dashboard.html" class="btn-nav">
+                    <span>📁</span>
+                    <span>My Vault</span>
+                </a>
+                <button id="logoutButton" class="btn-nav btn-logout">
+                    <span>Logout</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <div class="page-header">
+            <h1 class="page-title">User &amp; Storage Management</h1>
+            <p class="page-subtitle">Monitor cloud storage usage, allow/block accounts, and manage users and data.</p>
+        </div>
+
+        <section class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-icon icon-users">👥</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="statTotalUsers">—</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-active">🟢</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="statActiveUsers">—</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-blocked">🚫</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="statBlockedUsers">—</div>
+                    <div class="stat-label">Blocked Users</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-docs">📄</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="statTotalDocs">—</div>
+                    <div class="stat-label">Total Documents</div>
+                </div>
+            </div>
+
+            <div class="stat-card stat-storage-aiven">
+                <div class="stat-icon icon-aiven">🗄️</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="statAivenSize">—</div>
+                    <div class="stat-label">Aiven DB Size</div>
+                </div>
+                <span class="storage-provider-badge aiven-tag">Aiven PG</span>
+            </div>
+
+            <div class="stat-card stat-storage-b2">
+                <div class="stat-icon icon-b2">☁️</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="statB2Size">—</div>
+                    <div class="stat-label">Backblaze B2 Storage</div>
+                </div>
+                <span class="storage-provider-badge b2-tag">B2 S3</span>
+            </div>
+        </section>
+
+        <section class="controls-card">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search by email or username..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="filter-pills" id="filterPills">
+                <button type="button" class="pill-btn active" data-filter="all">All Users (<span id="countAll">0</span>)</button>
+                <button type="button" class="pill-btn" data-filter="active">Active (<span id="countActive">0</span>)</button>
+                <button type="button" class="pill-btn" data-filter="blocked">Blocked (<span id="countBlocked">0</span>)</button>
+                <button type="button" class="pill-btn" data-filter="admin">Admins (<span id="countAdmin">0</span>)</button>
+            </div>
+        </section>
+
+        <section class="table-card">
+            <div class="table-wrapper">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>User (Email / Username)</th>
+                            <th>Status</th>
+                            <th>Role</th>
+                            <th>Files</th>
+                            <th>Storage (B2)</th>
+                            <th>Registered</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <div class="empty-icon">⏳</div>
+                                    <div class="empty-text">Loading platform users...</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

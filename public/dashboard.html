@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Dashboard — manage and organize your securely stored documents."
+    >
+
+    <title>Dashboard — Document Vault</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/dashboard.css"
+    >
+
+</head>
+
+<body>
+
+
+    <header class="dashboard-header">
+
+        <div class="header-content">
+
+            <a
+                href="/dashboard.html"
+                class="logo"
+            >
+                Document Vault
+            </a>
+
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <a
+                    href="/admin.html"
+                    id="adminLink"
+                    class="admin-nav-link"
+                    style="display: none;"
+                >
+                    ⚙️ Admin Panel
+                </a>
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+
+        <h1 class="dashboard-title">
+            My Documents
+        </h1>
+
+        <p class="dashboard-subtitle">
+            Securely manage your documents.
+        </p>
+
+
+        <section class="upload-card">
+
+            <h2>
+                ⬆ Upload Document
+            </h2>
+
+
+            <form
+                id="uploadForm"
+                class="upload-form"
+            >
+
+                <input
+                    type="file"
+                    id="document"
+                    class="file-input"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="upload-button"
+                >
+                    Upload
+                </button>
+
+            </form>
+
+
+            <p
+                id="uploadMessage"
+                class="upload-message"
+            ></p>
+
+        </section>
+
+
+        <section class="documents-section">
+
+            <h2>
+                Documents
+            </h2>
+
+
+            <div
+                id="documents"
+                class="documents-container"
+            >
+
+                <div class="empty-documents">
+                    Loading documents...
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="/js/dashboard.js"></script>
+
+</body>
+
+</html>
